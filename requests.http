@@ -80,3 +80,61 @@ Content-Type: application/json
 
 ### GET COURSES
 GET http://localhost:8080/api/v1/courses
+### 1. Невалидная регистрация
+POST http://localhost:8080/api/v1/users/register
+Content-Type: application/json
+
+{
+  "username": "Al",
+  "email": "wrong-email",
+  "password": "123",
+  "birthYear": 2020
+}
+
+### 2. Успешная регистрация
+POST http://localhost:8080/api/v1/users/register
+Content-Type: application/json
+
+{
+  "username": "Alexander",
+  "email": "alex@gmail.com",
+  "password": "password123",
+  "birthYear": 2000
+}
+
+### Успешный заказ
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Alex",
+  "deliveryAddress": "Pavlodar, Kazakhstan",
+  "items": [
+    {
+      "productName": "Laptop",
+      "quantity": 1,
+      "price": 500000
+    }
+  ],
+  "discountPercentage": 10
+}
+
+### Ошибка скидки 422
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+
+{
+  "customerName": "Alex",
+  "deliveryAddress": "Pavlodar, Kazakhstan",
+  "items": [
+    {
+      "productName": "Laptop",
+      "quantity": 1,
+      "price": 500000
+    }
+  ],
+  "discountPercentage": 70
+}
+
+### Заказ не найден 404
+GET http://localhost:8080/api/v1/orders/999
