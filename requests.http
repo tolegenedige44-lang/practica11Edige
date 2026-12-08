@@ -1,0 +1,82 @@
+### Создать заметку (POST)
+POST http://localhost:8080/api/v1/notes
+Content-Type: application/json
+
+{
+  "title": "Моя первая заметка",
+  "content": "Тестирование REST API на Spring Boot"
+}
+
+### Получить все заметки (GET)
+GET http://localhost:8080/api/v1/notes
+### 1. Получить всех студентов
+GET http://localhost:8080/api/v1/students
+
+### 2. Создать студента
+POST http://localhost:8080/api/v1/students
+Content-Type: application/json
+
+{
+  "fullName": "Ivan Ivanov",
+  "groupName": "CS-23-1",
+  "gpa": 3.75
+}
+
+### 3. Получить студента по ID
+GET http://localhost:8080/api/v1/students/1
+
+### 4. Обновить студента
+PUT http://localhost:8080/api/v1/students/1
+Content-Type: application/json
+
+{
+  "fullName": "Ivan Petrov",
+  "groupName": "CS-23-2",
+  "gpa": 3.90
+}
+
+### 5. Удалить студента
+DELETE http://localhost:8080/api/v1/students/1
+### Создать курс 1
+POST http://localhost:8080/api/v1/courses
+Content-Type: application/json
+
+{
+  "title": "Java Programming",
+  "category": "Programming",
+  "price": 15000
+}
+
+### Создать курс 2
+POST http://localhost:8080/api/v1/courses
+Content-Type: application/json
+
+{
+  "title": "Cybersecurity Basics",
+  "category": "Security",
+  "price": 10000
+}
+
+### Получить все курсы
+GET http://localhost:8080/api/v1/courses
+
+### Фильтрация по категории
+GET http://localhost:8080/api/v1/courses?category=Programming
+
+### Фильтрация по максимальной цене
+GET http://localhost:8080/api/v1/courses?maxPrice=12000
+
+### Фильтрация по категории и цене
+GET http://localhost:8080/api/v1/courses?category=Programming&maxPrice=20000
+### CREATE COURSE
+POST http://localhost:8080/api/v1/courses
+Content-Type: application/json
+
+{
+  "title": "Java Programming",
+  "category": "Programming",
+  "price": 15000
+}
+
+### GET COURSES
+GET http://localhost:8080/api/v1/courses
